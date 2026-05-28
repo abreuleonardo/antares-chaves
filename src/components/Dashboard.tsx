@@ -136,9 +136,15 @@ export default function Dashboard({ onMutationTrigger }: DashboardProps) {
   };
 
   // Format date helper
-  const formatTime = (isoString?: string) => {
-    if (!isoString) return "";
-    const date = new Date(isoString);
+  const formatTime = (value?: any) => {
+    if (!value) return "";
+    let date: Date;
+    if (value?.toDate) {
+      date = value.toDate(); // Firebase Timestamp
+    } else {
+      date = new Date(value); // string ISO normal
+    }
+    if (isNaN(date.getTime())) return "";
     return date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   };
 
