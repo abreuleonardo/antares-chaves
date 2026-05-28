@@ -1,0 +1,6 @@
+{
+  "name": "Antares - Controle de Chaves",
+  "description": "Sistema completo e responsivo de controle de chaves do Colégio Antares - Sede Irmã Maria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
